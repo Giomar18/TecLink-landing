@@ -1,0 +1,101 @@
+/*
+ * ============================================================
+ * TECLINK — Design System Variables
+ * Light theme: white/gray backgrounds + blue accent
+ * Style reference: Uber, TaskRabbit, Thumbtack
+ * ============================================================
+ */
+
+:root {
+
+  /* ── BRAND COLORS ─────────────────────────────────────── */
+  --color-brand-primary:    #1a56db;   /* Strong blue — primary            */
+  --color-brand-secondary:  #0ea5e9;   /* Sky blue — secondary             */
+  --color-brand-tertiary:   #f59e0b;   /* Amber — highlights / stars       */
+  --color-brand-success:    #10b981;   /* Emerald — confirmations          */
+  --color-brand-danger:     #ef4444;   /* Red — errors                     */
+
+  /* ── GRADIENT PRESETS ────────────────────────────────── */
+  --gradient-brand:       linear-gradient(135deg, #1a56db 0%, #0ea5e9 100%);
+  --gradient-hero:        linear-gradient(160deg, #eef2ff 0%, #dbeafe 60%, #e0f2fe 100%);
+  --gradient-card:        linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.9) 100%);
+  --gradient-text:        linear-gradient(135deg, #1a56db, #0ea5e9);
+  --gradient-glow-cyan:   radial-gradient(circle, rgba(26,86,219,0.1) 0%, transparent 70%);
+  --gradient-glow-violet: radial-gradient(circle, rgba(14,165,233,0.1) 0%, transparent 70%);
+
+  /* ── BACKGROUND COLORS ───────────────────────────────── */
+  --bg-base:        #f8fafc;   /* Page — near white                */
+  --bg-surface:     #ffffff;   /* Sections, white cards            */
+  --bg-elevated:    #f1f5f9;   /* Inputs, hover                    */
+  --bg-overlay:     rgba(255, 255, 255, 0.92);
+  --bg-deep:        #0f172a;   /* Dark sections: footer, CTA       */
+
+  /* ── TEXT COLORS ─────────────────────────────────────── */
+  --text-primary:   #0f172a;   /* Near black                       */
+  --text-secondary: #475569;   /* Mid gray                         */
+  --text-muted:     #94a3b8;   /* Light gray                       */
+  --text-inverse:   #ffffff;   /* On dark backgrounds              */
+
+  /* ── BORDER COLORS ───────────────────────────────────── */
+  --border-subtle:   rgba(15, 23, 42, 0.06);
+  --border-default:  rgba(15, 23, 42, 0.12);
+  --border-strong:   rgba(26, 86, 219, 0.35);
+
+  /* ── GLASS — light version ───────────────────────────── */
+  --glass-bg:      rgba(255, 255, 255, 0.72);
+  --glass-border:  rgba(255, 255, 255, 0.95);
+  --glass-blur:    blur(20px);
+  --glass-blur-sm: blur(10px);
+
+  /* ── SHADOWS ─────────────────────────────────────────── */
+  --shadow-sm:          0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md:          0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:          0 10px 40px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.05);
+  --shadow-glow-cyan:   0 4px 24px rgba(26, 86, 219, 0.18);
+  --shadow-glow-violet: 0 4px 24px rgba(14, 165, 233, 0.15);
+  --shadow-card:        0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.06);
+
+  /* ── TYPOGRAPHY ──────────────────────────────────────── */
+  --font-primary:   'Outfit', 'Inter', system-ui, sans-serif;
+  --font-secondary: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono:      'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-xs:   clamp(0.7rem,  1.5vw, 0.75rem);
+  --text-sm:   clamp(0.8rem,  2vw,   0.875rem);
+  --text-base: clamp(0.9rem,  2.5vw, 1rem);
+  --text-lg:   clamp(1rem,    3vw,   1.125rem);
+  --text-xl:   clamp(1.1rem,  3.5vw, 1.25rem);
+  --text-2xl:  clamp(1.25rem, 4vw,   1.5rem);
+  --text-3xl:  clamp(1.5rem,  5vw,   1.875rem);
+  --text-4xl:  clamp(1.75rem, 6vw,   2.25rem);
+  --text-5xl:  clamp(2rem,    7vw,   3rem);
+  --text-6xl:  clamp(2.5rem,  9vw,   4rem);
+  --text-7xl:  clamp(3rem,    12vw,  5rem);
+
+  /* ── SPACING ─────────────────────────────────────────── */
+  --space-1:  0.25rem;  --space-2:  0.5rem;   --space-3:  0.75rem;
+  --space-4:  1rem;     --space-5:  1.25rem;  --space-6:  1.5rem;
+  --space-8:  2rem;     --space-10: 2.5rem;   --space-12: 3rem;
+  --space-16: 4rem;     --space-20: 5rem;     --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ── BORDER RADIUS ───────────────────────────────────── */
+  --radius-sm:   6px;    --radius-md:   12px;   --radius-lg:  20px;
+  --radius-xl:   28px;   --radius-2xl:  40px;   --radius-full: 9999px;
+
+  /* ── TRANSITIONS ─────────────────────────────────────── */
+  --transition-fast:   150ms ease;
+  --transition-base:   300ms ease;
+  --transition-slow:   500ms ease;
+  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Z-INDEX ─────────────────────────────────────────── */
+  --z-base: 0; --z-canvas: 1; --z-content: 10; --z-sticky: 100;
+  --z-overlay: 200; --z-modal: 300; --z-toast: 400; --z-loader: 500;
+
+  /* ── LAYOUT ──────────────────────────────────────────── */
+  --container-max: 1280px;
+  --container-pad: clamp(1rem, 5vw, 3rem);
+  --navbar-h:      72px;
+  --section-py:    clamp(4rem, 10vw, 8rem);
+}

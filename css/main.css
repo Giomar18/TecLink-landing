@@ -1,0 +1,330 @@
+/*
+ * ============================================================
+ * TECLINK — Main Styles
+ * Global styles, body, layout utilities, typography, buttons
+ * ============================================================
+ */
+
+/* ── BODY ────────────────────────────────────────────────── */
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  cursor: none;
+}
+
+/* Restore normal cursor on touch devices */
+@media (hover: none) {
+  body { cursor: auto; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-elevated); }
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-brand);
+  border-radius: var(--radius-full);
+}
+
+/* Selection */
+::selection {
+  background: rgba(26, 86, 219, 0.15);
+  color: var(--text-primary);
+}
+
+/* ── CUSTOM CURSOR ───────────────────────────────────────── */
+/* Dot — snaps instantly to mouse */
+.cursor-dot {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  background: var(--color-brand-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 8px rgba(26, 86, 219, 0.5);
+}
+
+/* Inner ring — follows with medium lag */
+.cursor-ring {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(26, 86, 219, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+}
+.cursor-ring.hover {
+  width: 48px;
+  height: 48px;
+  border-color: var(--color-brand-primary);
+  background: rgba(26, 86, 219, 0.06);
+  box-shadow: 0 0 20px rgba(26, 86, 219, 0.2);
+}
+
+
+/* ── CONTAINER ───────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* ── SECTION BASE ────────────────────────────────────────── */
+.section {
+  padding-block: var(--section-py);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── PARTICLE CANVAS ──────────────────────────────────────── */
+.particle-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-canvas);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.particle-canvas.visible {
+  opacity: 1;
+}
+
+/* ── SOUND TOGGLE ────────────────────────────────────────── */
+.sound-toggle {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  z-index: var(--z-overlay);
+  transition: var(--transition-base);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+.sound-toggle.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+.sound-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-glow-cyan);
+  border-color: var(--border-strong);
+}
+
+/* ── TYPOGRAPHY UTILITIES ────────────────────────────────── */
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-brand-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--space-4);
+}
+.section-tag::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--gradient-brand);
+  border-radius: var(--radius-full);
+}
+
+.section-title {
+  font-family: var(--font-secondary);
+  font-size: var(--text-5xl);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: var(--space-6);
+}
+
+.section-desc {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  max-width: 540px;
+}
+
+.section-header {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+.section-header.centered {
+  text-align: center;
+}
+.section-header.centered .section-desc {
+  margin-inline: auto;
+}
+
+/* ── BUTTONS ──────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-primary);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-spring);
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: var(--transition-fast);
+}
+.btn:hover::before {
+  background: rgba(255,255,255,0.05);
+}
+
+/* Sizes */
+.btn--sm  { font-size: var(--text-sm);  padding: var(--space-2) var(--space-5); }
+.btn--md  { font-size: var(--text-base); padding: var(--space-3) var(--space-6); }
+.btn--lg  { font-size: var(--text-lg);  padding: var(--space-4) var(--space-8); }
+.btn--xl  { font-size: var(--text-xl);  padding: var(--space-5) var(--space-10);}
+.btn--full{ width: 100%; justify-content: center; }
+
+/* Variants */
+.btn--primary {
+  background: var(--gradient-brand);
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(0,212,255,0.25);
+}
+.btn--primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 40px rgba(0,212,255,0.4);
+}
+.btn--primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+.btn--ghost:hover {
+  border-color: var(--border-strong);
+  color: var(--color-brand-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.btn--outline-brand {
+  background: transparent;
+  color: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+}
+.btn--outline-brand:hover {
+  background: rgba(0,212,255,0.1);
+  transform: translateY(-2px);
+}
+
+.btn__arrow {
+  display: inline-block;
+  transition: transform var(--transition-base);
+}
+.btn:hover .btn__arrow {
+  transform: translateX(4px);
+}
+
+/* ── TRUST BADGES ────────────────────────────────────────── */
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-4);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+}
+
+/* ── SCROLL INDICATOR ────────────────────────────────────── */
+.scroll-indicator {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: scrollBounce 2s ease infinite;
+}
+.scroll-indicator__line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--color-brand-primary), transparent);
+  animation: scrollLine 2s ease infinite;
+}
+
+/* ── SOCIAL LINKS ─────────────────────────────────────────── */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  transition: var(--transition-base);
+  text-decoration: none;
+}
+.social-link:hover {
+  border-color: var(--border-strong);
+  color: var(--color-brand-primary);
+  background: rgba(0,212,255,0.05);
+  transform: translateY(-2px);
+}
+
+/* ── GLOW DIVIDER ─────────────────────────────────────────── */
+.glow-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-brand-primary), var(--color-brand-secondary), transparent);
+  opacity: 0.3;
+  margin-block: var(--space-4);
+}

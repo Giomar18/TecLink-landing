@@ -1,0 +1,5 @@
+# Archivos innecesarios
+pdf_content.txt
+*.pdf
+.DS_Store
+Thumbs.db
